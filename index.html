@@ -1,0 +1,309 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maroko Khateer — 2025 Limited Edition</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .auto-style1 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+    /* Canvas styling */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      display: block;
+    }
+
+    /* Gallery image hover effect */
+    .gallery img.thumb {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img.thumb:hover {
+      transform: scale(1.15);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+      z-index: 10;
+      position: relative;
+    }
+
+    /* Share button style */
+    .share-btn {
+      background: transparent;
+      border: 2px solid #FFD1DC; /* pastel pink border */
+      color: #FF8DAA; /* deeper pastel pink text */
+      font-weight: 600;
+      font-family: 'Quicksand', sans-serif;
+      padding: 8px 14px;
+      cursor: pointer;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      user-select: none;
+      box-shadow: 0 2px 0 #FF9DB9 inset; /* subtle crayon effect */
+      font-size: 16px;
+      margin-left: 12px;
+    }
+
+    .share-btn svg {
+      stroke: #FFD1DC;
+      filter: drop-shadow(1px 1px 0 #FFB6C1);
+    }
+
+    .share-btn:hover {
+      background-color: #FFD1DC;
+      color: #fff;
+      box-shadow: none;
+    }
+
+    /* Top message bar (used for copied! message) */
+    #top-message {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #FFD1DC; /* pastel pink */
+      color: #333;
+      text-align: center;
+      padding: 12px 0;
+      font-weight: bold;
+      z-index: 10000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- MESSAGE BAR: hidden by default -->
+  <div id="top-message">Thanks for being the SWEETEST teacher Marwa out there, your lovliness sparkles fr 🌟</div>
+
+  <header class="hero">
+    <h1 class="auto-style1">Maroko Khateer <span class="tm">™</span></h1>
+    <p class="tagline">Limited edition: patience, brilliance, and endless snacks of encouragement.</p>
+  </header>
+
+  <main class="container">
+    <section class="product">
+      <img src="images/teacher.png" alt="Cute cartoon of our teacher smiling" class="product-img" />
+      <div class="description">
+        <h2>About</h2>
+        <p>Meet the Miss Maroko Khateer<sup>TM</sup> Model oct/nov 2025 — runs on kindness, crochet magic, and epic lesson plans. Limited supply; irreplaceable.</p>
+      </div>
+      <section class="features">
+        <h2>Features</h2>
+        <ul>
+          <li>100% patience-proof (well… almost 😉)</li>
+          <li>Powered by love & kindness</li>
+          <li>Homework whisperer</li>
+          <li>Free pep talks included</li>
+        </ul>
+      </section>
+      <div class="callout-cloud">Mouse over the pics!! 💖</div>
+      <div class="gallery">
+        <h2>Gallery</h2>
+        <img src="images/flower.png" alt="flower" title="maroko's inner heart" class="thumb" />
+        <img src="images/star.png" alt="star" title="our final test results, inshaaallah" class="thumb" />
+        <img src="images/teacher.png" alt="diva" title="the pretty maroko (wallahi makansh 3ande pictures a7la sorry)" class="thumb" />
+      </div>
+
+      <!-- Existing CTA button -->
+      <button class="cta">Too precious to sell</button>
+
+      <!-- New Share button -->
+      <button id="share-btn" class="share-btn" title="Share this page">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFD1DC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-share-2">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+        Share
+      </button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Edited by: Zamzam, Credits to 3amo Chat-GPT tab3an i didn't know ANY of these codes.
+  </footer>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Background music -->
+  <audio id="bg-music" src="assets/music/cute-happy-kids.mp3" autoplay loop muted></audio>
+
+  <script>
+    // Confetti setup (unchanged)
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const shapes = ["star", "heart"];
+    const pastelColors = ["#FFD1DC", "#FFFACD", "#B5EAD7", "#C7CEEA", "#FFDAC1"];
+
+    let particles = [];
+
+    function drawStar(x, y, radius, color) {
+      ctx.beginPath();
+      ctx.fillStyle = color;
+      for (let i = 0; i < 5; i++) {
+        ctx.lineTo(
+          x + radius * Math.cos((18 + i * 72) * (Math.PI / 180)),
+          y - radius * Math.sin((18 + i * 72) * (Math.PI / 180))
+        );
+        ctx.lineTo(
+          x + (radius / 2) * Math.cos((54 + i * 72) * (Math.PI / 180)),
+          y - (radius / 2) * Math.sin((54 + i * 72) * (Math.PI / 180))
+        );
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawHeart(x, y, size, color) {
+      ctx.beginPath();
+      ctx.fillStyle = color;
+      ctx.moveTo(x, y + size / 4);
+      ctx.bezierCurveTo(x - size / 2, y - size / 2, x - size, y + size / 3, x, y + size);
+      ctx.bezierCurveTo(x + size, y + size / 3, x + size / 2, y - size / 2, x, y + size / 4);
+      ctx.fill();
+    }
+
+    function createParticle() {
+      let shape = shapes[Math.floor(Math.random() * shapes.length)];
+      let size = Math.random() * 10 + 10;
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: -20,
+        size: size,
+        shape: shape,
+        color: pastelColors[Math.floor(Math.random() * pastelColors.length)],
+        speed: Math.random() * 1 + 0.5,
+        drift: Math.random() * 0.5 - 0.25,
+        rotation: Math.random() * Math.PI * 2,
+        rotationSpeed: (Math.random() - 0.5) * 0.06,
+        sparklePhase: Math.random() * Math.PI * 2,
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        let p = particles[i];
+        p.y += p.speed;
+        p.x += p.drift;
+        p.rotation += p.rotationSpeed;
+        p.sparklePhase += 0.12;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+
+        if (p.shape === "star") {
+          drawStar(0, 0, p.size / 2, p.color);
+        } else {
+          drawHeart(0, 0, p.size, p.color);
+        }
+
+        // sparkle effect
+        const sparkleAlpha = 0.6 + 0.4 * Math.sin(p.sparklePhase);
+        if (sparkleAlpha > 0.65) {
+          ctx.beginPath();
+          ctx.globalAlpha = sparkleAlpha;
+          ctx.arc(0, 0, p.size * 0.2, 0, Math.PI * 2);
+          ctx.fillStyle = "white";
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.restore();
+
+        if (p.y > canvas.height + 20 || p.x < -50 || p.x > canvas.width + 50) {
+          particles.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    function startConfetti(duration = 4000) {
+      let end = Date.now() + duration;
+      (function frame() {
+        createParticle();
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+
+    animate();
+    window.onload = () => startConfetti(6000);
+
+    // Background music setup
+    window.addEventListener("load", () => {
+      const audio = document.getElementById("bg-music");
+      audio.volume = 0.05; // very low volume
+      audio.muted = false;
+      audio.play().catch(() => {
+        // Autoplay blocked? Play on user interaction
+        const playAudio = () => {
+          audio.play();
+          document.removeEventListener("click", playAudio);
+        };
+        document.addEventListener("click", playAudio);
+      });
+    });
+
+    // Existing CTA button message script
+    const btn = document.querySelector('.cta');
+    const message = document.getElementById('top-message');
+
+    btn.addEventListener('click', () => {
+      message.textContent = 'Thank you for your kindness! 🌟';
+      message.style.display = 'block';
+      setTimeout(() => {
+        message.style.display = 'none';
+      }, 3000);
+    });
+
+    // New share button script
+    const shareBtn = document.getElementById('share-btn');
+
+    shareBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        message.textContent = 'Copied!';
+        message.style.display = 'block';
+        setTimeout(() => {
+          message.style.display = 'none';
+        }, 2000);
+      } catch (err) {
+        alert('Failed to copy link: ' + err);
+      }
+    });
+  </script>
+</body>
+</html>
